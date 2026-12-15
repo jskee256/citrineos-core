@@ -18,6 +18,8 @@ export class RabbitMqReceiver extends AbstractMessageHandler {
    */
   private static readonly QUEUE_PREFIX = 'rabbit_queue_';
   private static readonly CHANNEL_ID = 'receiver';
+  /** Most unacknowledged messages a consumer holds at once, so a backlog drains steadily instead of all at once. */
+  private static readonly DEFAULT_PREFETCH = 10;
 
   /**
    * Fields
@@ -30,6 +32,7 @@ export class RabbitMqReceiver extends AbstractMessageHandler {
     channelManager: RabbitMQChannelManager,
     logger?: Logger<ILogObj>,
     module?: IModule,
+    private prefetch: number = RabbitMqReceiver.DEFAULT_PREFETCH,
   ) {
     super(logger, module);
     this._channelManager = channelManager;
@@ -111,6 +114,7 @@ export class RabbitMqReceiver extends AbstractMessageHandler {
     }
 
     // Start consuming messages
+    await channel.prefetch(this.prefetch);
     const consume = await channel.consume(queueName, (msg) => this._onMessage(msg, channel));
     const existing = this._consumerTags.get(identifier) ?? [];
     this._consumerTags.set(identifier, [...existing, consume.consumerTag]);
