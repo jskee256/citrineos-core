@@ -18,9 +18,6 @@ export type VariableDto = z.infer<typeof VariableSchema>;
 export const VariableCreateSchema = VariableSchema.omit({
   id: true,
   tenant: true,
-  components: true,
-  variableAttributes: true,
-  variableCharacteristics: true,
   updatedAt: true,
   createdAt: true,
 });

@@ -22,7 +22,6 @@ export type SalesTariffDto = z.infer<typeof SalesTariffSchema>;
 export const SalesTariffCreateSchema = SalesTariffSchema.omit({
   databaseId: true,
   tenant: true,
-  chargingSchedule: true,
   updatedAt: true,
   createdAt: true,
 });

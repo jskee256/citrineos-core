@@ -41,7 +41,6 @@ export const ChargingProfileCreateSchema = ChargingProfileSchema.omit({
   databaseId: true,
   tenant: true,
   chargingSchedule: true,
-  transaction: true,
   updatedAt: true,
   createdAt: true,
 });

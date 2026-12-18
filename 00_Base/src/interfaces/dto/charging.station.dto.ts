@@ -44,9 +44,6 @@ export type ChargingStationDto = z.infer<typeof ChargingStationSchema>;
 
 export const ChargingStationCreateSchema = ChargingStationSchema.omit({
   tenant: true,
-  statusNotifications: true,
-  transactions: true,
-  location: true,
   networkProfiles: true,
   evses: true,
   connectors: true,

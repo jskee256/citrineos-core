@@ -37,7 +37,6 @@ export const TransactionEventCreateSchema = TransactionEventSchema.omit({
   id: true,
   tenant: true,
   meterValue: true,
-  transaction: true,
   evse: true,
   updatedAt: true,
   createdAt: true,

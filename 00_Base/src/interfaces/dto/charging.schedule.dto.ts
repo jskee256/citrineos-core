@@ -28,7 +28,6 @@ export type ChargingScheduleDto = z.infer<typeof ChargingScheduleSchema>;
 export const ChargingScheduleCreateSchema = ChargingScheduleSchema.omit({
   databaseId: true,
   tenant: true,
-  chargingProfile: true,
   salesTariff: true,
   updatedAt: true,
   createdAt: true,

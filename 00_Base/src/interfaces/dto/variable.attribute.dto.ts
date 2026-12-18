@@ -41,8 +41,6 @@ export const VariableAttributeCreateSchema = VariableAttributeSchema.omit({
   variable: true,
   component: true,
   evse: true,
-  statuses: true,
-  bootConfig: true,
   updatedAt: true,
   createdAt: true,
 });

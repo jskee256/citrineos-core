@@ -25,7 +25,6 @@ export type StopTransactionDto = z.infer<typeof StopTransactionSchema>;
 export const StopTransactionCreateSchema = StopTransactionSchema.omit({
   id: true,
   tenant: true,
-  transaction: true,
   meterValues: true,
   updatedAt: true,
   createdAt: true,

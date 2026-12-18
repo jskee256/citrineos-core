@@ -23,7 +23,6 @@ export type EvseDto = z.infer<typeof EvseSchema>;
 export const EvseCreateSchema = EvseSchema.omit({
   id: true,
   tenant: true,
-  chargingStation: true,
   connectors: true,
   updatedAt: true,
   createdAt: true,
